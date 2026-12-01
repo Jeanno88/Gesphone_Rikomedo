@@ -1,0 +1,17 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+{% block title %}{% if creating %}Nouvel utilisateur{% else %}Modifier un utilisateur{% endif %} | GESPHONE{% endblock %}
+{% block page_title %}Gestion des utilisateurs{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/users.css' %}"><script defer src="{% static 'js/users.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="user-editor-page">
+<section class="users-heading"><div><h1>{% if creating %}Nouvel utilisateur{% else %}Modifier un utilisateur{% endif %}</h1><p>Renseignez les informations du collaborateur.</p></div></section>
+<form method="post" class="panel user-editor">{% csrf_token %}
+{{ form.non_field_errors }}
+<h2>Informations personnelles</h2><div class="editor-grid">
+{% for field in form %}{% if field.name == 'last_name' or field.name == 'first_name' or field.name == 'email' or field.name == 'phone' %}{% include 'accounts/user_field.html' %}{% endif %}{% endfor %}</div>
+<h2>Informations de connexion</h2><div class="editor-grid">
+{% for field in form %}{% if field.name != 'last_name' and field.name != 'first_name' and field.name != 'email' and field.name != 'phone' %}{% include 'accounts/user_field.html' %}{% endif %}{% endfor %}</div>
+<p>* Champs obligatoires</p><div class="editor-actions"><a class="users-reset" href="{% url 'accounts:user_list' %}">Annuler</a><button class="users-btn" type="submit">Enregistrer</button></div></form>
+</div>
+{% endblock %}

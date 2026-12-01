@@ -1,0 +1,12 @@
+:root {
+    --primary: #008C45;
+    --primary-dark: #006B35;
+    --primary-light: #E5F2E9;
+    --background: #F4F6F5;
+    --surface: #FFFFFF;
+    --text: #26352D;
+    --muted: #52645A;
+    --border: #C8D5CC;
+    --danger: #A52222;
+    --font: "Segoe UI", Arial, sans-serif;
+}

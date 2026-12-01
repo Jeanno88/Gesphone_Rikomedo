@@ -1,0 +1,16 @@
+{% extends 'layouts/base.html' %}{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/users.css' %}">{% endblock %}
+{% block page_title %}Gestion des utilisateurs{% endblock %}
+{% block title %}Confirmation | GESPHONE{% endblock %}
+{% block content %}
+<div class="user-editor-page lifecycle-page lifecycle-confirm">
+<section class="panel user-editor lifecycle-card" aria-labelledby="status-title">
+<div class="lifecycle-confirm-head">
+<span class="lifecycle-symbol {% if not activate %}symbol-danger{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2"/>{% if activate %}<path d="m16 11 2 2 4-4"/>{% else %}<path d="m17 9 5 5m0-5-5 5"/>{% endif %}</svg></span>
+<h1 id="status-title">{% if activate %}Activer{% else %}Désactiver{% endif %} le compte ?</h1>
+<p>Voulez-vous vraiment {% if activate %}activer{% else %}désactiver{% endif %} le compte <strong>{{ account.username }}</strong> ?</p>
+</div>
+<div class="lifecycle-note {% if not activate %}note-warning{% endif %}">{% if activate %}Cet utilisateur pourra de nouveau se connecter avec son mot de passe valide.{% else %}Cet utilisateur ne pourra plus se connecter à GESPHONE. Son historique d’activité sera conservé.{% endif %}</div>
+<form method="post">{% csrf_token %}<div class="editor-actions"><a class="users-reset" href="{% url 'accounts:user_list' %}">Annuler</a><button class="users-btn {% if not activate %}danger-btn{% endif %}" type="submit">{% if activate %}Activer{% else %}Désactiver{% endif %}</button></div></form>
+</section></div>
+{% endblock %}

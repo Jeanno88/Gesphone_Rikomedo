@@ -1,0 +1,7 @@
+{% extends 'layouts/base.html' %}
+{% block title %}Tableau de bord | GESPHONE{% endblock %}
+{% block content %}
+<section class="welcome"><div><p class="eyebrow">ESPACE DE TRAVAIL</p><h1>Bienvenue, {{ user.get_full_name|default:user.username }} !</h1><p>Retrouvez ici les indicateurs et les activités de votre magasin.</p></div><span class="date">{% now "d F Y" %}</span></section>
+<div class="metrics"><article class="panel"><span class="metric-icon">▤</span><h2>Ventes du jour</h2><strong>—</strong><small>Module à venir</small></article><article class="panel"><span class="metric-icon">▦</span><h2>Produits en stock</h2><strong>—</strong><small>Module à venir</small></article><article class="panel"><span class="metric-icon">!</span><h2>Alertes de stock</h2><strong>—</strong><small>Module à venir</small></article><article class="panel"><span class="metric-icon">↗</span><h2>Chiffre d’affaires</h2><strong>—</strong><small>Module à venir</small></article></div>
+<div class="details"><section class="panel"><h2>Évolution des ventes</h2><div class="empty">Les données seront disponibles après l’intégration du module de ventes.</div></section><section class="panel"><h2>Activités récentes</h2><div class="empty">Le suivi des opérations sera disponible prochainement.</div></section></div>
+{% endblock %}

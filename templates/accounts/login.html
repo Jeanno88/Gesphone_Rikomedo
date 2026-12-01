@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion | GESPHONE</title>
+    <link rel="icon" href="{% static 'images/logo.jpg' %}">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <script src="{% static 'js/login.js' %}" defer></script>
+</head>
+<body>
+<main class="login-card">
+    <div class="visual"><img src="{% static 'images/phone.png' %}" alt="Smartphones verts sur un présentoir"></div>
+    <section class="login-panel" aria-labelledby="login-title">
+        <header class="brand">
+            <img src="{% static 'images/logo.jpg' %}" alt="RIKOMEDO GROUP – RG SARL-U" class="logo">
+            <h1>GES<span>PHONE</span></h1>
+            <p>Système de gestion de magasin de téléphones</p>
+        </header>
+        <h2 id="login-title">Connexion</h2>
+        <p class="intro">Veuillez vous connecter pour accéder à votre espace de travail.</p>
+        {% if form.errors %}<div class="error" role="alert">Identifiant ou mot de passe incorrect, ou compte désactivé.</div>{% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <label class="sr-only" for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+            <div class="field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>
+                {{ form.username }}
+            </div>
+            <label class="sr-only" for="{{ form.password.id_for_label }}">Mot de passe</label>
+            <div class="field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+                {{ form.password }}
+                <button type="button" id="toggle-password" class="toggle" aria-label="Afficher le mot de passe" aria-pressed="false" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg>
+                </button>
+            </div>
+            <button class="submit" type="submit">Se connecter</button>
+        </form>
+        <p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6zM8 12l3 3 5-6"/></svg> Accès sécurisé</p>
+        <footer>© {% now "Y" %} GESPHONE — RG SARL-U</footer>
+    </section>
+</main>
+</body>
+</html>
